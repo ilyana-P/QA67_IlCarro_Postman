@@ -1,0 +1,375 @@
+{
+	"info": {
+		"_postman_id": "66d611d6-6aab-4a6f-9469-7d72f6068d89",
+		"name": "ilCarro",
+		"schema": "https://schema.getpostman.com/json/collection/v2.0.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "User",
+			"item": [
+				{
+					"name": "Positive",
+					"item": [
+						{
+							"name": "LoginUser",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"id": "eaeb8a3f-e457-497a-96b2-ea077969d421",
+										"exec": [
+											"pm.test(\"Response time is less than 2000ms\", function () {",
+											"    pm.expect(pm.response.responseTime).to.be.below(2000);",
+											"});",
+											"pm.test(\"Status code is 200\", function () {",
+											"    pm.response.to.have.status(200);",
+											"});",
+											"var jsonData = pm.response.json();",
+											"pm.environment.set(\"accessToken\", jsonData.accessToken);",
+											"",
+											"",
+											"",
+											""
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								},
+								{
+									"listen": "prerequest",
+									"script": {
+										"id": "fcd3fa73-5775-4706-81e7-21939482506d",
+										"exec": [],
+										"type": "text/javascript"
+									}
+								}
+							],
+							"id": "922b7e8c-c9ed-45aa-af0c-eb93d5c90a14",
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true
+							},
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"username\": \"test222@gmail.com\",\n  \"password\": \"Test12345!\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": "https://ilcarro-backend.herokuapp.com/v1/user/login/usernamepassword"
+							},
+							"response": []
+						}
+					],
+					"id": "700604d0-3837-45f0-a3cd-613b06c200bd"
+				},
+				{
+					"name": "Negative",
+					"item": [
+						{
+							"name": "LoginUserWithWrongEmail_401",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"id": "7a5bd91d-1ef8-47fc-b944-a5e6456e7385",
+										"exec": [
+											"pm.test(\"Response time is less than 2000ms\", function () {",
+											"    pm.expect(pm.response.responseTime).to.be.below(2000);",
+											"});",
+											"pm.test(\"Status code is 401\", function () {",
+											"    pm.response.to.have.status(401);",
+											"});",
+											"",
+											"pm.test(\"message: Login or Password incorrect\", function () {",
+											"    var jsonData = pm.response.json();",
+											"    pm.expect(jsonData.message).to.eql(\"Login or Password incorrect\");",
+											"});",
+											""
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								},
+								{
+									"listen": "prerequest",
+									"script": {
+										"id": "b38f4bdb-83b3-4a09-88c6-f61258fb0d09",
+										"exec": [],
+										"type": "text/javascript"
+									}
+								}
+							],
+							"id": "4c38a754-1bef-401f-807f-a9fbb2c16872",
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true
+							},
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"username\": \"test222il.com\",\n  \"password\": \"Test12345!\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": "https://ilcarro-backend.herokuapp.com/v1/user/login/usernamepassword"
+							},
+							"response": []
+						}
+					],
+					"id": "974ad20b-38ba-428c-89e4-5338616bcade"
+				}
+			],
+			"id": "78206cb9-7a9b-46b9-b035-ebf1cf6e78b6"
+		},
+		{
+			"name": "CarController",
+			"item": [
+				{
+					"name": "Positive",
+					"item": [
+						{
+							"name": "AddNewCar",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"id": "326ad7e3-6a43-4117-afb5-e2ae33f91973",
+										"exec": [
+											"pm.test(\"message: 'Car added successfully'\", function () {",
+											"    var jsonData = pm.response.json();",
+											"    pm.expect(jsonData.message).to.eql(\"Car added successfully\");",
+											"});"
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								},
+								{
+									"listen": "prerequest",
+									"script": {
+										"id": "1886ea9f-0591-4c3f-831e-2173844f5b61",
+										"exec": [],
+										"type": "text/javascript"
+									}
+								}
+							],
+							"id": "a42d00c6-68f5-41ef-8974-1c83189f1731",
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true
+							},
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "{{accessToken}}",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"serialNumber\": \"{{$timestamp}}\",\n  \"manufacture\": \"string\",\n  \"model\": \"string\",\n  \"year\": \"string\",\n  \"fuel\": \"string\",\n  \"seats\": 0,\n  \"carClass\": \"string\",\n  \"pricePerDay\": 0,\n  \"about\": \"string\",\n  \"city\": \"Haifa\",\n  \"lat\": 0,\n  \"lng\": 0,\n  \"image\": \"string\",\n  \"owner\": \"string\",\n  \"bookedPeriods\": [\n    {\n      \"email\": \"string\",\n      \"startDate\": \"2026-05-19\",\n      \"endDate\": \"2026-05-19\"\n    }\n  ]\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": "{{BaseURI}}/v1/cars"
+							},
+							"response": []
+						},
+						{
+							"name": "GetUserCar",
+							"id": "d32bbb11-9ada-4a52-bfe1-405735ae8f14",
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true
+							},
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "{{accessToken}}",
+										"type": "text"
+									}
+								],
+								"url": "{{BaseURI}}/v1/cars/my"
+							},
+							"response": []
+						},
+						{
+							"name": "DeleteCarBySerialNumb",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"id": "a52c5ea5-4b57-4e5c-83a6-ce94bc26e486",
+										"exec": [
+											"pm.test(\"Message: 'Car deleted successfully'\", function () {",
+											"    var jsonData = pm.response.json();",
+											"    pm.expect(jsonData.message).to.eql(\"Car deleted successfully\");",
+											"});"
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								},
+								{
+									"listen": "prerequest",
+									"script": {
+										"id": "b918b8db-d3e0-428e-a4db-f0f948122173",
+										"exec": [
+											"pm.sendRequest({",
+											"    url: pm.environment.get(\"BaseURI\") + \"/v1/cars/my\",",
+											"    method: \"GET\",",
+											"    header: {",
+											"        \"Authorization\": pm.environment.get(\"accessToken\")",
+											"    }",
+											"}, function (err, response) {",
+											"    if (err) {",
+											"        console.log(err);",
+											"        return;",
+											"    }",
+											"",
+											"    var responseJson = response.json();",
+											"    var serialNumber = responseJson.cars[0].serialNumber;",
+											"",
+											"    pm.environment.set(\"serialNumber\", serialNumber);",
+											"});"
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								}
+							],
+							"id": "f40edf1f-ad22-4516-b7d6-a8aca09badac",
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true
+							},
+							"request": {
+								"method": "DELETE",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "{{accessToken}}",
+										"type": "text"
+									}
+								],
+								"url": "{{BaseURI}}/v1/cars/{{serialNumber}}"
+							},
+							"response": []
+						}
+					],
+					"id": "cd01638e-e2f4-4614-844d-0135616e9963",
+					"event": [
+						{
+							"listen": "prerequest",
+							"script": {
+								"id": "d6deca7b-8c97-4a86-8e45-f900cf14e11b",
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {},
+								"exec": [
+									""
+								]
+							}
+						},
+						{
+							"listen": "test",
+							"script": {
+								"id": "42a30655-688b-434c-8cda-9c02818f95ab",
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {},
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});"
+								]
+							}
+						}
+					]
+				},
+				{
+					"name": "Negative",
+					"item": [],
+					"id": "deee7236-af27-41e7-b02a-2c3901ec7253"
+				}
+			],
+			"id": "a61b2029-db5a-48fe-bbf5-8270df59c9b5",
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"id": "c0a72dcc-1ea9-4f57-a434-1de36f828f74",
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {},
+						"exec": [
+							""
+						]
+					}
+				},
+				{
+					"listen": "test",
+					"script": {
+						"id": "6e8962de-e1bd-464f-a890-efe52e16a6e3",
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {},
+						"exec": [
+							"",
+							""
+						]
+					}
+				}
+			]
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"id": "76975107-60a9-4461-8dee-1e98ba25d396",
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"id": "384b5b92-51f9-4a1c-8c0e-ff63115ace34",
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					"pm.test(\"Response time is less than 2000ms\", function () {",
+					"    pm.expect(pm.response.responseTime).to.be.below(2000);",
+					"});",
+					"",
+					""
+				]
+			}
+		}
+	]
+}
